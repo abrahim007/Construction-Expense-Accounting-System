@@ -1,0 +1,488 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Construction Project",
+      "description": "Root project document holding 4th floor construction budget, settings, and ownership.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the project owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Project title (e.g., 4th Floor Construction)."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "House address or site location."
+        },
+        "totalBudget": {
+          "type": "number",
+          "description": "Planned overall project budget."
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Construction start date in YYYY-MM-DD format."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["BDT", "USD", "INR"],
+          "description": "Display currency code."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Project scope or notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "location",
+        "totalBudget",
+        "startDate",
+        "currency",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Daily Expense Entry",
+      "description": "Single daily construction expense or bill entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "structure",
+            "brickwork",
+            "roof_slab",
+            "plaster",
+            "electrical",
+            "plumbing",
+            "tiles",
+            "paint",
+            "grill_wood",
+            "misc"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "materials",
+            "labor",
+            "contractor",
+            "transport",
+            "food",
+            "equipment",
+            "utility"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "bkash", "nagad", "bank", "cheque"]
+        },
+        "partyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "receiptNo": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "date",
+        "phase",
+        "category",
+        "title",
+        "quantity",
+        "unit",
+        "unitPrice",
+        "totalAmount",
+        "paidAmount",
+        "paymentMethod",
+        "partyName",
+        "receiptNo",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MaterialItem": {
+      "title": "Material Stock Item",
+      "description": "Tracks site material stock purchased, used, and remaining.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "purchasedQty": {
+          "type": "number"
+        },
+        "usedQty": {
+          "type": "number"
+        },
+        "avgUnitCost": {
+          "type": "number"
+        },
+        "minAlertQty": {
+          "type": "number"
+        },
+        "supplierName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "name",
+        "unit",
+        "purchasedQty",
+        "usedQty",
+        "avgUnitCost",
+        "minAlertQty",
+        "supplierName",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkerAccount": {
+      "title": "Worker or Contractor Account",
+      "description": "Tracks mistri, labor, or contractor wages, attendance, and advances/dues.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "rajmistri",
+            "jogali",
+            "electrician",
+            "plumber",
+            "painter",
+            "grill_wood",
+            "contractor",
+            "supervisor"
+          ]
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "billingType": {
+          "type": "string",
+          "enum": ["daily", "contract"]
+        },
+        "dailyRate": {
+          "type": "number"
+        },
+        "daysWorked": {
+          "type": "number"
+        },
+        "contractAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "name",
+        "role",
+        "phone",
+        "billingType",
+        "dailyRate",
+        "daysWorked",
+        "contractAmount",
+        "paidAmount",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VendorAccount": {
+      "title": "Vendor or Supplier Account",
+      "description": "Tracks hardware shop, brickfield, and supplier billing and baki.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "totalBilled": {
+          "type": "number"
+        },
+        "totalPaid": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "shopName",
+        "category",
+        "phone",
+        "totalBilled",
+        "totalPaid",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FundEntry": {
+      "title": "Project Fund Inflow",
+      "description": "Capital or cash added to the 4th floor construction fund.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["cash", "bkash", "nagad", "bank", "cheque"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "date",
+        "source",
+        "amount",
+        "method",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User-owned 4th floor construction projects."
+    },
+    "/projects/{projectId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Daily construction expense ledger entries."
+    },
+    "/projects/{projectId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/MaterialItem" },
+      "description": "Site material stock and consumption records."
+    },
+    "/projects/{projectId}/workers/{workerId}": {
+      "schema": { "$ref": "#/entities/WorkerAccount" },
+      "description": "Labor, mistri, and contractor wage accounts."
+    },
+    "/projects/{projectId}/vendors/{vendorId}": {
+      "schema": { "$ref": "#/entities/VendorAccount" },
+      "description": "Hardware stores and material supplier accounts."
+    },
+    "/projects/{projectId}/funds/{fundId}": {
+      "schema": { "$ref": "#/entities/FundEntry" },
+      "description": "Project funding inflows and cash deposits."
+    }
+  }
+}

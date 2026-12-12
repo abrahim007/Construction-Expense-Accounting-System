@@ -1,0 +1,6 @@
+{
+  "name": "4th Floor Ledger — Construction Expense & Accounting System",
+  "description": "A-to-Z daily construction expense, material stock, labor wages, vendor due, and project budget ledger for building your 4th floor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
